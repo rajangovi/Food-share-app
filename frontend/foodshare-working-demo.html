@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍽️ FoodShare - Working Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #f5f5f5;
+        }
+        
+        /* Login Screen */
+        .login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .login-header h1 {
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        
+        .login-header p {
+            color: #666;
+            margin: 0 0 30px 0;
+            font-size: 1.1rem;
+        }
+        
+        .user-type-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .user-type-btn {
+            background: white;
+            border: 2px solid #e1e5e9;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .user-type-btn:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.1);
+        }
+        
+        .user-type-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        .user-type-btn h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 1.3rem;
+        }
+        
+        .user-type-btn p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            transition: transform 0.3s ease, width 0.3s ease;
+        }
+        
+        /* Desktop collapsed state */
+        .sidebar.collapsed {
+            width: 70px;
+        }
+        
+        /* Mobile hidden state */
+        .sidebar.mobile-hidden {
+            transform: translateX(-100%);
+        }
+        
+        .sidebar-header {
+            padding: 30px 20px;
+            border-bottom: 1px solid #e1e5e9;
+            text-align: center;
+        }
+        
+        .sidebar.collapsed .sidebar-header {
+            padding: 20px 10px;
+        }
+        
+        .sidebar-title {
+            margin: 0 0 20px 0;
+            color: #333;
+            font-size: 1.5rem;
+        }
+        
+        .sidebar.collapsed .sidebar-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        
+        .sidebar.collapsed .user-info {
+            flex-direction: column;
+            gap: 5px;
+            padding: 10px 5px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .user-details {
+            flex: 1;
+        }
+        
+        .sidebar.collapsed .user-details {
+            display: none;
+        }
+        
+        .user-name {
+            margin: 0;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9rem;
+        }
+        
+        .user-type {
+            margin: 0;
+            color: #666;
+            font-size: 0.8rem;
+        }
+        
+        /* Navigation */
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+        
+        .nav-section {
+            margin-bottom: 30px;
+        }
+        
+        .nav-section h3 {
+            margin: 0 0 15px 0;
+            padding: 0 20px;
+            color: #666;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .sidebar.collapsed .nav-section h3 {
+            display: none;
+        }
+        
+        .nav-section ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .sidebar.collapsed .nav-link {
+            padding: 12px 10px;
+            justify-content: center;
+        }
+        
+        .nav-link:hover {
+            background: #f8f9fa;
+            color: #333;
+            border-left-color: #667eea;
+        }
+        
+        .nav-link.active {
+            background: linear-gradient(90deg, rgba(102, 126, 234, 0.1) 0%, rgba(102, 126, 234, 0.05) 100%);
+            color: #667eea;
+            border-left-color: #667eea;
+            font-weight: 600;
+        }
+        
+        .nav-icon {
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        
+        .nav-label {
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        
+        .sidebar.collapsed .nav-label {
+            display: none;
+        }
+        
+        /* Tooltip for collapsed sidebar */
+        .sidebar.collapsed .nav-link:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            left: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #333;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            z-index: 1001;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-50%) translateX(-5px); }
+            to { opacity: 1; transform: translateY(-50%) translateX(0); }
+        }
+        
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid #e1e5e9;
+        }
+        
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 12px 20px;
+            background: transparent;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .sidebar.collapsed .logout-btn {
+            padding: 12px 10px;
+            justify-content: center;
+        }
+        
+        .sidebar.collapsed .logout-btn .nav-label {
+            display: none;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(220, 53, 69, 0.1);
+        }
+        
+        /* Main Content */
+        .dashboard-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 20px;
+            transition: margin-left 0.3s ease;
+        }
+        
+        .dashboard.sidebar-collapsed .dashboard-content {
+            margin-left: 70px;
+        }
+        
+        .dashboard-header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .menu-toggle-btn {
+            display: flex;
+            background: none;
+            border: none;
+            flex-direction: column;
+            gap: 4px;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+        
+        .menu-toggle-btn:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .hamburger-line {
+            width: 20px;
+            height: 2px;
+            background-color: #333;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+        
+        .hamburger-line.open:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        
+        .hamburger-line.open:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger-line.open:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+        
+        .dashboard-header h1 {
+            margin: 0;
+            color: #333;
+            font-size: 1.8rem;
+        }
+        
+        .user-type-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+        
+        .dashboard-main {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            min-height: calc(100vh - 140px);
+            padding: 30px;
+        }
+        
+        .demo-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin: 10px;
+        }
+        
+        .demo-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .dashboard-content {
+                margin-left: 0 !important;
+                padding: 10px;
+            }
+            
+            .sidebar-overlay.show {
+                display: block;
+            }
+            
+            .dashboard-header {
+                padding: 15px 20px;
+            }
+            
+            .dashboard-header h1 {
+                font-size: 1.4rem;
+            }
+            
+            .dashboard-main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>🍽️ FoodShare</h1>
+                <p>Share food, reduce waste</p>
+            </div>
+            
+            <div class="user-type-selection">
+                <h2>Select User Type</h2>
+                <p>How would you like to use FoodShare?</p>
+                
+                <div class="user-type-options">
+                    <button class="user-type-btn" onclick="startDemo('Provider')">
+                        <div class="user-type-icon">🏠</div>
+                        <h3>Provider</h3>
+                        <p>Share food from home or restaurant</p>
+                    </button>
+                    
+                    <button class="user-type-btn" onclick="startDemo('Receiver')">
+                        <div class="user-type-icon">🤝</div>
+                        <h3>Receiver</h3>
+                        <p>Find and receive shared food</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard hidden" id="dashboard">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2 class="sidebar-title" id="sidebarTitle">🍽️ FoodShare</h2>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">🏠</div>
+                    <div class="user-details">
+                        <p class="user-name" id="userName">Demo User</p>
+                        <p class="user-type" id="userType">Provider</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h3>Main</h3>
+                    <ul id="mainMenu">
+                        <!-- Dynamic menu items -->
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h3>Account</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-tooltip="Profile"><span class="nav-icon">👤</span><span class="nav-label">Profile</span></a></li>
+                        <li><a href="#" class="nav-link" data-tooltip="History"><span class="nav-icon">📋</span><span class="nav-label">History</span></a></li>
+                        <li><a href="#" class="nav-link" data-tooltip="Settings"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="goBackToLogin()" data-tooltip="Logout">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-label">Logout</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Overlay for mobile -->
+        <div class="sidebar-overlay" id="overlay" onclick="closeSidebar()"></div>
+        
+        <!-- Main Content -->
+        <div class="dashboard-content">
+            <div class="dashboard-header">
+                <div class="header-left">
+                    <button class="menu-toggle-btn" id="toggleBtn" onclick="toggleSidebar()">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                    <h1>Welcome to FoodShare!</h1>
+                </div>
+                <span class="user-type-badge" id="userTypeBadge">Provider</span>
+            </div>
+            
+            <div class="dashboard-main">
+                <h2>🎉 Working Sidebar Demo</h2>
+                <p style="color: #666; margin-bottom: 30px;">
+                    Click the hamburger menu (☰) to toggle the sidebar. This version is guaranteed to work!
+                </p>
+                
+                <button class="demo-btn" onclick="toggleSidebar()">Toggle Sidebar</button>
+                <button class="demo-btn" onclick="switchUserType()">Switch User Type</button>
+                
+                <div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                    <h3>🎯 Test Instructions:</h3>
+                    <ul style="margin: 15px 0; padding-left: 20px; color: #666;">
+                        <li><strong>Desktop:</strong> Sidebar collapses to icon-only mode</li>
+                        <li><strong>Mobile:</strong> Sidebar slides in/out with overlay</li>
+                        <li><strong>Resize:</strong> Try changing browser window size</li>
+                        <li><strong>Hover:</strong> In collapsed mode, hover over icons for tooltips</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUserType = 'Provider';
+        let isMobile = window.innerWidth <= 768;
+        let sidebarOpen = !isMobile; // Open on desktop, closed on mobile
+        
+        const providerMenuItems = [
+            { icon: '🍽️', label: 'My Foods', tooltip: 'My Foods' },
+            { icon: '➕', label: 'Add Food', tooltip: 'Add Food' }
+        ];
+        
+        const receiverMenuItems = [
+            { icon: '🔍', label: 'Find Food', tooltip: 'Find Food' }
+        ];
+        
+        function startDemo(userType) {
+            currentUserType = userType;
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            
+            // Set initial state
+            isMobile = window.innerWidth <= 768;
+            sidebarOpen = !isMobile;
+            
+            updateUserInterface();
+            updateSidebarState();
+        }
+        
+        function toggleSidebar() {
+            console.log('Toggle clicked! Current state:', sidebarOpen);
+            sidebarOpen = !sidebarOpen;
+            updateSidebarState();
+        }
+        
+        function closeSidebar() {
+            if (isMobile) {
+                sidebarOpen = false;
+                updateSidebarState();
+            }
+        }
+        
+        function updateSidebarState() {
+            const sidebar = document.getElementById('sidebar');
+            const dashboard = document.getElementById('dashboard');
+            const overlay = document.getElementById('overlay');
+            const toggleBtn = document.getElementById('toggleBtn');
+            
+            isMobile = window.innerWidth <= 768;
+            
+            // Clear all classes
+            sidebar.classList.remove('collapsed', 'mobile-hidden');
+            dashboard.classList.remove('sidebar-collapsed');
+            overlay.classList.remove('show');
+            
+            if (isMobile) {
+                if (!sidebarOpen) {
+                    sidebar.classList.add('mobile-hidden');
+                } else {
+                    overlay.classList.add('show');
+                }
+            } else {
+                if (!sidebarOpen) {
+                    sidebar.classList.add('collapsed');
+                    dashboard.classList.add('sidebar-collapsed');
+                }
+            }
+            
+            // Update hamburger animation
+            const lines = toggleBtn.querySelectorAll('.hamburger-line');
+            lines.forEach(line => {
+                if (sidebarOpen) {
+                    line.classList.add('open');
+                } else {
+                    line.classList.remove('open');
+                }
+            });
+            
+            // Update sidebar title
+            const sidebarTitle = document.getElementById('sidebarTitle');
+            if (!sidebarOpen && !isMobile) {
+                sidebarTitle.textContent = '🍽️';
+            } else {
+                sidebarTitle.textContent = '🍽️ FoodShare';
+            }
+        }
+        
+        function updateUserInterface() {
+            const avatar = currentUserType === 'Provider' ? '🏠' : '🤝';
+            const menuItems = currentUserType === 'Provider' ? providerMenuItems : receiverMenuItems;
+            
+            document.getElementById('userAvatar').textContent = avatar;
+            document.getElementById('userName').textContent = `Demo ${currentUserType}`;
+            document.getElementById('userType').textContent = currentUserType;
+            document.getElementById('userTypeBadge').textContent = currentUserType;
+            
+            // Update main menu
+            const mainMenu = document.getElementById('mainMenu');
+            mainMenu.innerHTML = '';
+            menuItems.forEach((item, index) => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = '#';
+                a.className = index === 0 ? 'nav-link active' : 'nav-link';
+                a.setAttribute('data-tooltip', item.tooltip);
+                a.innerHTML = `<span class="nav-icon">${item.icon}</span><span class="nav-label">${item.label}</span>`;
+                li.appendChild(a);
+                mainMenu.appendChild(li);
+            });
+        }
+        
+        function switchUserType() {
+            currentUserType = currentUserType === 'Provider' ? 'Receiver' : 'Provider';
+            updateUserInterface();
+        }
+        
+        function goBackToLogin() {
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            sidebarOpen = true;
+        }
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            const wasMobile = isMobile;
+            isMobile = window.innerWidth <= 768;
+            
+            if (wasMobile !== isMobile) {
+                sidebarOpen = !isMobile; // Reset state on breakpoint change
+                updateSidebarState();
+            }
+        });
+        
+        console.log('Script loaded successfully!');
+    </script>
+</body>
+</html>

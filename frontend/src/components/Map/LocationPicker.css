@@ -1,0 +1,224 @@
+.location-picker {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e9ecef;
+}
+
+.location-picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.location-picker-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.location-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.current-location-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.current-location-btn:hover:not(:disabled) {
+  background: #0056b3;
+  transform: translateY(-1px);
+}
+
+.current-location-btn:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.address-search {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.address-input {
+  flex: 1;
+  padding: 0.75rem;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  transition: border-color 0.2s ease;
+  background: #fff;
+}
+
+.address-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.search-btn {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 50px;
+}
+
+.search-btn:hover:not(:disabled) {
+  background: #218838;
+  transform: translateY(-1px);
+}
+
+.search-btn:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.location-error {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  border: 1px solid #f5c6cb;
+}
+
+.error-icon {
+  font-size: 1rem;
+}
+
+.map-container {
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.selected-location-info {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.location-details h4 {
+  margin: 0 0 0.5rem 0;
+  color: #495057;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.location-details .address {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.location-details .coordinates {
+  margin: 0;
+  color: #6c757d;
+  font-size: 0.875rem;
+  font-family: 'Courier New', monospace;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .location-picker {
+    padding: 1rem;
+  }
+  
+  .location-picker-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .location-picker-header h3 {
+    text-align: center;
+    font-size: 1.125rem;
+  }
+  
+  .location-actions {
+    justify-content: center;
+  }
+  
+  .address-search {
+    flex-direction: column;
+  }
+  
+  .search-btn {
+    align-self: stretch;
+  }
+  
+  .selected-location-info {
+    padding: 0.75rem;
+  }
+  
+  .location-details .address {
+    font-size: 0.875rem;
+  }
+  
+  .location-details .coordinates {
+    font-size: 0.8rem;
+  }
+}
+
+/* Animation for loading states */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.current-location-btn:disabled {
+  animation: pulse 1.5s infinite;
+}
+
+/* Custom scrollbar for address input */
+.address-input::-webkit-scrollbar {
+  height: 4px;
+}
+
+.address-input::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.address-input::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.address-input::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

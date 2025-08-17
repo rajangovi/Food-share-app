@@ -1,0 +1,249 @@
+.mapbox-map-container {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background: #f8f9fa;
+}
+
+.mapbox-map {
+  border-radius: 12px;
+}
+
+.mapbox-map-loading,
+.mapbox-map-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border: 2px dashed #dee2e6;
+  border-radius: 12px;
+  color: #6c757d;
+}
+
+.loading-content,
+.error-content {
+  text-align: center;
+  padding: 2rem;
+  max-width: 400px;
+}
+
+.loading-spinner,
+.error-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  animation: pulse 2s infinite;
+}
+
+.error-icon {
+  animation: none;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+.error-content h3 {
+  margin: 0 0 1rem 0;
+  color: #495057;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.error-content p {
+  margin: 0 0 1.5rem 0;
+  color: #6c757d;
+  line-height: 1.5;
+}
+
+.error-instructions {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: left;
+  margin-top: 1rem;
+}
+
+.error-instructions h4 {
+  margin: 0 0 1rem 0;
+  color: #495057;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.error-instructions ol {
+  margin: 0;
+  padding-left: 1.5rem;
+  color: #6c757d;
+}
+
+.error-instructions li {
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.error-instructions a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.error-instructions a:hover {
+  text-decoration: underline;
+}
+
+.map-instructions {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: #495057;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.map-instructions p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.custom-marker {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.custom-marker:hover {
+  transform: scale(1.1);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .loading-content,
+  .error-content {
+    padding: 1.5rem;
+  }
+  
+  .loading-spinner,
+  .error-icon {
+    font-size: 2.5rem;
+  }
+  
+  .error-instructions {
+    padding: 1rem;
+  }
+  
+  .error-instructions ol {
+    padding-left: 1.25rem;
+  }
+  
+  .map-instructions {
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+}
+
+/* Mapbox popup customization */
+.mapbox-popup {
+  max-width: 300px;
+}
+
+.mapbox-popup-content {
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.mapbox-popup-close-button {
+  font-size: 1.2rem;
+  color: #6c757d;
+  right: 8px;
+  top: 8px;
+}
+
+.mapbox-popup-close-button:hover {
+  color: #495057;
+}
+
+/* Custom popup styles for food items */
+.food-popup {
+  padding: 1rem;
+  max-width: 250px;
+}
+
+.food-popup h4 {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.food-popup p {
+  margin: 0 0 0.5rem 0;
+  color: #666;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.food-popup .food-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.food-popup .food-detail {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.food-popup .food-detail .icon {
+  font-size: 0.9rem;
+}
+
+.food-popup .action-button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 0.75rem;
+  width: 100%;
+  transition: background-color 0.2s ease;
+}
+
+.food-popup .action-button:hover {
+  background: #0056b3;
+}
+
+.food-popup .action-button:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+}
+
+/* Hide Mapbox logo and attribution when needed */
+.mapbox-map-container .mapboxgl-ctrl-logo {
+  display: none !important;
+}
+
+.mapbox-map-container .mapboxgl-ctrl-attrib {
+  font-size: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 2px 4px;
+  border-radius: 3px;
+}
